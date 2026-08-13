@@ -27,9 +27,12 @@ export function DashboardHeading({
         aria-hidden="true"
       />
       <Container className="relative">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">
-          {eyebrow ?? dict.portal.eyebrow}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-semibold uppercase tracking-widest text-brand-300">
+            {eyebrow ?? dict.portal.eyebrow}
+          </p>
+          <AccountChip dict={dict} lang={lang} />
+        </div>
         <h1 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">
           {title}
         </h1>
@@ -38,9 +41,8 @@ export function DashboardHeading({
             {subtitle}
           </p>
         ) : null}
-        <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-8">
           <DashNav dict={dict} lang={lang} />
-          <AccountChip dict={dict} lang={lang} />
         </div>
       </Container>
     </section>
