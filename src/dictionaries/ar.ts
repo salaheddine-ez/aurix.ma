@@ -421,6 +421,8 @@ export const ar: Dictionary = {
       logout: "تسجيل الخروج",
       loggedInAs: "مسجّل الدخول باسم",
       welcome: "مرحبًا",
+      showPassword: "إظهار كلمة المرور",
+      hidePassword: "إخفاء كلمة المرور",
     },
     overview: {
       title: "مرحبًا بعودتك.",

@@ -238,6 +238,8 @@ export interface Dictionary {
       logout: string;
       loggedInAs: string;
       welcome: string;
+      showPassword: string;
+      hidePassword: string;
     };
     overview: {
       title: string;

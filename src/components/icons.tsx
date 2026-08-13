@@ -73,6 +73,16 @@ export function EyeIcon({ className }: IconProps) {
   );
 }
 
+export function EyeOffIcon({ className }: IconProps) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 6.2A8.9 8.9 0 0112 6c6.5 0 10 6 10 6a17.4 17.4 0 01-3.1 3.6M6.4 7.6A17.5 17.5 0 002 12s3.5 6 10 6a8.6 8.6 0 003.2-.7" />
+      <path d="M10 12a2 2 0 004 0" />
+    </svg>
+  );
+}
+
 export function LockIcon({ className }: IconProps) {
   return (
     <svg {...baseProps(className)}>

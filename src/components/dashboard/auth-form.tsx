@@ -7,6 +7,8 @@ import type { Dictionary, Locale } from "@/dictionaries/types";
 import {
   CheckCircleIcon,
   CheckIcon,
+  EyeIcon,
+  EyeOffIcon,
   LockIcon,
   MailIcon,
   UserIcon,
@@ -35,6 +37,8 @@ export function AuthForm({
   const auth = portal.auth;
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const isLogin = mode === "login";
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -148,28 +152,56 @@ export function AuthForm({
             <div className="relative">
               <input
                 name="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 autoComplete={isLogin ? "current-password" : "new-password"}
                 placeholder={auth.passwordPlaceholder}
                 dir="ltr"
                 aria-invalid={Boolean(errors.password)}
-                className={`${inputClass(Boolean(errors.password))} ps-11`}
+                className={`${inputClass(Boolean(errors.password))} ps-11 pe-14`}
               />
               <LockIcon className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={showPassword ? auth.hidePassword : auth.showPassword}
+                aria-pressed={showPassword}
+                className="absolute end-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-950"
+              >
+                {showPassword ? (
+                  <EyeOffIcon className="h-4 w-4" />
+                ) : (
+                  <EyeIcon className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </Field>
 
           {!isLogin ? (
             <Field label={auth.confirmLabel} error={errors.confirm}>
-              <input
-                name="confirm"
-                type="password"
-                autoComplete="new-password"
-                placeholder={auth.confirmPlaceholder}
-                dir="ltr"
-                aria-invalid={Boolean(errors.confirm)}
-                className={inputClass(Boolean(errors.confirm))}
-              />
+              <div className="relative">
+                <input
+                  name="confirm"
+                  type={showConfirm ? "text" : "password"}
+                  autoComplete="new-password"
+                  placeholder={auth.confirmPlaceholder}
+                  dir="ltr"
+                  aria-invalid={Boolean(errors.confirm)}
+                  className={`${inputClass(Boolean(errors.confirm))} pe-14`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm((value) => !value)}
+                  aria-label={showConfirm ? auth.hidePassword : auth.showPassword}
+                  aria-pressed={showConfirm}
+                  className="absolute end-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-950"
+                >
+                  {showConfirm ? (
+                    <EyeOffIcon className="h-4 w-4" />
+                  ) : (
+                    <EyeIcon className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </Field>
           ) : null}
 

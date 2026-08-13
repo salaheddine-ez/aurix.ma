@@ -402,6 +402,8 @@ export const en: Dictionary = {
       logout: "Log out",
       loggedInAs: "Signed in as",
       welcome: "Welcome",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
     },
     overview: {
       title: "Welcome back.",
