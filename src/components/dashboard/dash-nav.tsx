@@ -33,7 +33,7 @@ export function DashNav({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   ];
 
   return (
-    <nav aria-label={nav.overview} className="mt-8">
+    <nav aria-label={nav.overview}>
       <div className="flex flex-col gap-1 rounded-3xl border border-white/10 bg-white/5 p-1.5 sm:flex-row sm:items-center sm:rounded-full sm:p-1">
         {items.map((item, index) => {
           const active = pathname === item.href;

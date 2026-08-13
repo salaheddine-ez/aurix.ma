@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
 import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
+import { AuthGuard } from "@/components/dashboard/auth-guard";
 import {
   ArrowRightIcon,
   CloudIcon,
@@ -53,7 +54,7 @@ export default async function DashboardPage({
   const { overview } = dict.portal;
 
   return (
-    <>
+    <AuthGuard lang={lang}>
       <DashboardHeading
         dict={dict}
         lang={lang}
@@ -177,7 +178,7 @@ export default async function DashboardPage({
           </Reveal>
         </Container>
       </div>
-    </>
+    </AuthGuard>
   );
 }
 

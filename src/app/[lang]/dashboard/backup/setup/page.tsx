@@ -7,6 +7,7 @@ import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
 import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
 import { PlanConfig } from "@/components/dashboard/plan-config";
+import { AuthGuard } from "@/components/dashboard/auth-guard";
 import type { BackupPlanId } from "@/dictionaries/types";
 
 type SetupPageProps = {
@@ -50,7 +51,7 @@ export default async function SetupPage({
   const { setup } = dict.portal;
 
   return (
-    <>
+    <AuthGuard lang={lang}>
       <DashboardHeading
         dict={dict}
         lang={lang}
@@ -65,6 +66,6 @@ export default async function SetupPage({
           </Reveal>
         </Container>
       </div>
-    </>
+    </AuthGuard>
   );
 }

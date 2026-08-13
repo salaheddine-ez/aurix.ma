@@ -366,6 +366,43 @@ export const en: Dictionary = {
       storage: "Storage",
       recovery: "Recovery",
     },
+    auth: {
+      eyebrow: "AURIX Portal",
+      loginTitle: "Welcome back",
+      loginSubtitle: "Sign in to your account to manage your backups.",
+      signupTitle: "Create your account",
+      signupSubtitle:
+        "Set up a secure account to access your backup management portal.",
+      nameLabel: "Full name",
+      namePlaceholder: "e.g. Yassine Alaoui",
+      emailLabel: "Email address",
+      emailPlaceholder: "you@company.com",
+      passwordLabel: "Password",
+      passwordPlaceholder: "Minimum 8 characters",
+      confirmLabel: "Confirm password",
+      confirmPlaceholder: "Repeat your password",
+      signIn: "Sign in",
+      createAccount: "Create account",
+      noAccount: "Don't have an account?",
+      haveAccount: "Already have an account?",
+      signUpLink: "Create one",
+      signInLink: "Sign in",
+      requiredError: "This field is required.",
+      emailError: "Enter a valid email address.",
+      passwordLengthError: "Password must be at least 8 characters.",
+      matchError: "Passwords do not match.",
+      accountExistsError:
+        "An account with this email already exists. Try signing in instead.",
+      invalidCredentialsError:
+        "Email or password is incorrect. Check your details or create an account.",
+      nameError: "Enter your full name.",
+      back: "Back to dashboard",
+      demoNote:
+        "Demo account — data is stored locally in your browser only.",
+      logout: "Log out",
+      loggedInAs: "Signed in as",
+      welcome: "Welcome",
+    },
     overview: {
       title: "Welcome back.",
       subtitle:

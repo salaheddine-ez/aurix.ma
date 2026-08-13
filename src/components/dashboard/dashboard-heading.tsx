@@ -1,5 +1,6 @@
 import { Container } from "@/components/container";
 import { DashNav } from "@/components/dashboard/dash-nav";
+import { AccountChip } from "@/components/dashboard/account-chip";
 import type { Dictionary, Locale } from "@/dictionaries/types";
 
 export function DashboardHeading({
@@ -37,7 +38,10 @@ export function DashboardHeading({
             {subtitle}
           </p>
         ) : null}
-        <DashNav dict={dict} lang={lang} />
+        <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <DashNav dict={dict} lang={lang} />
+          <AccountChip dict={dict} lang={lang} />
+        </div>
       </Container>
     </section>
   );

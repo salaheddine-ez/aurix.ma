@@ -7,6 +7,7 @@ import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
 import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
 import { StoragePanel } from "@/components/dashboard/storage-panel";
+import { AuthGuard } from "@/components/dashboard/auth-guard";
 
 type StoragePageProps = {
   params: Promise<{ lang: string }>;
@@ -42,7 +43,7 @@ export default async function StoragePage({ params }: StoragePageProps) {
   );
 
   return (
-    <>
+    <AuthGuard lang={lang}>
       <DashboardHeading
         dict={dict}
         lang={lang}
@@ -91,6 +92,6 @@ export default async function StoragePage({ params }: StoragePageProps) {
           </Reveal>
         </Container>
       </div>
-    </>
+    </AuthGuard>
   );
 }

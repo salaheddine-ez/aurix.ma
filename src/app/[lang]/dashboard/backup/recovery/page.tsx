@@ -7,6 +7,7 @@ import { Container } from "@/components/container";
 import { Reveal } from "@/components/reveal";
 import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
 import { RecoveryPanel } from "@/components/dashboard/recovery-panel";
+import { AuthGuard } from "@/components/dashboard/auth-guard";
 
 type RecoveryPageProps = {
   params: Promise<{ lang: string }>;
@@ -37,7 +38,7 @@ export default async function RecoveryPage({ params }: RecoveryPageProps) {
   const { recovery } = dict.portal;
 
   return (
-    <>
+    <AuthGuard lang={lang}>
       <DashboardHeading
         dict={dict}
         lang={lang}
@@ -52,6 +53,6 @@ export default async function RecoveryPage({ params }: RecoveryPageProps) {
           </Reveal>
         </Container>
       </div>
-    </>
+    </AuthGuard>
   );
 }

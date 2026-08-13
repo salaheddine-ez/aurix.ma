@@ -281,3 +281,21 @@ export function CpuIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function UserIcon({ className }: IconProps) {
+  return (
+    <svg {...baseProps(className)}>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 20a7 7 0 0114 0" />
+    </svg>
+  );
+}
+
+export function LogoutIcon({ className }: IconProps) {
+  return (
+    <svg {...baseProps(className)}>
+      <path d="M15 12H3M6 8l-4 4 4 4" />
+      <path d="M9 4h9a2 2 0 012 2v12a2 2 0 01-2 2H9" />
+    </svg>
+  );
+}
