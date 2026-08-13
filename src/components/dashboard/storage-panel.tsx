@@ -43,17 +43,21 @@ export function StoragePanel({ dict }: { dict: Dictionary }) {
 
         <div className="mt-6 space-y-4">
           {destinations.map((destination) => (
-            <div key={`${destination.name}-${destination.percent}`}>
+            <div
+              key={`${destination.name}-${destination.percent}`}
+              className="group rounded-2xl border border-ink-100 bg-white p-4 transition-all duration-300 hover:border-ink-300 hover:shadow-md"
+            >
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="font-medium text-ink-950">
+                <span className="flex items-center gap-2.5 font-medium text-ink-950">
+                  <HardDriveIcon className="h-4 w-4 shrink-0 text-ink-400 transition-colors group-hover:text-ink-950" />
                   {destination.name}
                 </span>
-                <span className="shrink-0 text-ink-400">
+                <span className="shrink-0 rounded-full border border-ink-100 bg-ink-50 px-2.5 py-0.5 text-xs font-medium text-ink-500">
                   {destination.kind}
                 </span>
               </div>
               <div
-                className="mt-2 h-2 overflow-hidden rounded-full bg-ink-100"
+                className="mt-3 h-2 overflow-hidden rounded-full bg-ink-100"
                 role="progressbar"
                 aria-valuenow={destination.percent}
                 aria-valuemin={0}

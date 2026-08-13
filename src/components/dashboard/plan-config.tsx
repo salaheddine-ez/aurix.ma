@@ -110,29 +110,35 @@ export function PlanConfig({
           {setup.switchTitle}
         </h2>
         <div
-          role="group"
-          aria-label={setup.switchTitle}
-          className="flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50 p-0.5"
-        >
-          {plans.map((item) => {
-            const active = item.id === plan;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectPlan(item.id)}
-                aria-pressed={active}
-                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors lg:py-1.5 ${
-                  active
-                    ? "bg-ink-950 text-white"
-                    : "text-ink-600 hover:text-ink-950"
-                }`}
-              >
-                {item.name}
-              </button>
-            );
-          })}
-        </div>
+              role="group"
+              aria-label={setup.switchTitle}
+              className="flex flex-col items-stretch gap-1 rounded-2xl border border-ink-200 bg-ink-50 p-1 sm:flex-row sm:items-center sm:rounded-full"
+            >
+              {plans.map((item) => {
+                const active = item.id === plan;
+                const TabIcon = PLAN_ICONS[item.id];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => selectPlan(item.id)}
+                    aria-pressed={active}
+                    className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200 lg:py-1.5 ${
+                      active
+                        ? "bg-ink-950 text-white shadow-lg shadow-ink-950/25"
+                        : "text-ink-600 hover:text-ink-950"
+                    }`}
+                  >
+                    <TabIcon
+                      className={`h-4 w-4 shrink-0 ${
+                        active ? "text-white" : "text-ink-400"
+                      }`}
+                    />
+                    {item.name}
+                  </button>
+                );
+              })}
+            </div>
       </div>
 
       <div className="mt-6 border-t border-ink-100 pt-6">

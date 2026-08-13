@@ -403,6 +403,7 @@ export const en: Dictionary = {
       plansTitle: "Choose your backup plan",
       plansIntro: "Three options, one guarantee — your data is recoverable.",
       configure: "Configure",
+      recommended: "Recommended",
     },
     plans: [
       {

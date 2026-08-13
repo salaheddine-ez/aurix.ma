@@ -70,9 +70,28 @@ export default async function BackupPage({ params }: BackupPageProps) {
                   delay={index * 90}
                   className="h-full"
                 >
-                  <div className="flex h-full flex-col rounded-3xl border border-ink-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-ink-950 hover:shadow-xl">
+                  <div
+                    className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${
+                      plan.id === "cloud"
+                        ? "border-ink-950 shadow-lg shadow-ink-950/10"
+                        : "border-ink-200 hover:border-ink-950"
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 ${
+                        plan.id === "cloud"
+                          ? "bg-gradient-to-r from-ink-950 via-ink-600 to-ink-300"
+                          : "bg-gradient-to-r from-ink-200 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {plan.id === "cloud" ? (
+                      <span className="absolute end-5 top-5 rounded-full bg-ink-950 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white shadow-lg shadow-ink-950/25">
+                        {overview.recommended}
+                      </span>
+                    ) : null}
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink-950 text-white">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink-950 text-white transition-transform duration-300 group-hover:scale-110">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="rounded-full border border-ink-100 bg-ink-50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-ink-500">
@@ -80,7 +99,7 @@ export default async function BackupPage({ params }: BackupPageProps) {
                       </span>
                     </div>
 
-                    <h2 className="mt-5 text-xl font-semibold tracking-tight text-ink-950">
+                    <h2 className="mt-5 pe-20 text-xl font-semibold tracking-tight text-ink-950">
                       {plan.name}
                     </h2>
                     <p className="mt-1 text-sm font-medium text-ink-400">
@@ -96,7 +115,7 @@ export default async function BackupPage({ params }: BackupPageProps) {
                           key={feature}
                           className="flex items-start gap-2.5 text-sm text-ink-700"
                         >
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink-200 bg-ink-50 text-ink-950">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink-200 bg-ink-50 text-ink-950 transition-colors duration-300 group-hover:border-ink-950 group-hover:bg-ink-950 group-hover:text-white">
                             <CheckIcon className="h-3 w-3" />
                           </span>
                           {feature}
@@ -107,10 +126,10 @@ export default async function BackupPage({ params }: BackupPageProps) {
                     <div className="mt-7 flex flex-1 items-end">
                       <Link
                         href={`/${lang}/dashboard/backup/setup?plan=${plan.id}`}
-                        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink-950 px-5 text-sm font-semibold text-white shadow-lg shadow-ink-950/25 transition-colors hover:bg-ink-800"
+                        className="group/link inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink-950 px-5 text-sm font-semibold text-white shadow-lg shadow-ink-950/25 transition-all hover:bg-ink-800"
                       >
                         {overview.configure} {setup.switchTitle}
-                        <ArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 rtl:rotate-180 rtl:group-hover/link:-translate-x-0.5" />
                       </Link>
                     </div>
                   </div>

@@ -216,6 +216,7 @@ export interface Dictionary {
       plansTitle: string;
       plansIntro: string;
       configure: string;
+      recommended: string;
     };
     plans: {
       id: BackupPlanId;

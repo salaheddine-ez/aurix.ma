@@ -66,54 +66,60 @@ export function RecoveryPanel({ dict }: { dict: Dictionary }) {
           </div>
         </div>
 
-        <div className="mt-6 divide-y divide-ink-100 overflow-hidden rounded-2xl border border-ink-100">
-          {recovery.points.map((point, index) => {
-            const active = pointIndex === index;
-            const restored = phase === "done" && active;
-            return (
-              <button
-                key={`${point.time}-${point.size}`}
-                type="button"
-                onClick={() => {
-                  if (phase !== "restoring") {
-                    setPointIndex(index);
-                    setProgress(0);
-                  }
-                }}
-                aria-pressed={active}
-                className={`flex w-full items-center justify-between gap-3 px-4 py-4 text-start transition-colors ${
-                  active ? "bg-ink-50" : "bg-white hover:bg-ink-50/60"
-                } ${phase === "restoring" ? "cursor-not-allowed" : ""}`}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
-                      restored
-                        ? "border-ink-950 bg-ink-950 text-white"
-                        : active
-                          ? "border-ink-950 bg-white text-ink-950"
-                          : "border-ink-200 bg-white text-ink-400"
-                    }`}
-                  >
-                    {restored ? (
-                      <CheckCircleIcon className="h-4 w-4" />
-                    ) : (
-                      <ClockIcon className="h-4 w-4" />
-                    )}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-ink-950">
-                      {point.label}
-                    </p>
-                    <p className="mt-0.5 text-xs text-ink-500">{point.time}</p>
+        <div className="mt-6 relative">
+          <span
+            className="pointer-events-none absolute start-[22px] top-5 bottom-5 w-px bg-ink-100"
+            aria-hidden="true"
+          />
+          <div className="divide-y divide-ink-100 overflow-hidden rounded-2xl border border-ink-100">
+            {recovery.points.map((point, index) => {
+              const active = pointIndex === index;
+              const restored = phase === "done" && active;
+              return (
+                <button
+                  key={`${point.time}-${point.size}`}
+                  type="button"
+                  onClick={() => {
+                    if (phase !== "restoring") {
+                      setPointIndex(index);
+                      setProgress(0);
+                    }
+                  }}
+                  aria-pressed={active}
+                  className={`relative flex w-full items-center justify-between gap-3 px-4 py-4 text-start transition-colors ${
+                    active ? "bg-ink-50" : "bg-white hover:bg-ink-50/60"
+                  } ${phase === "restoring" ? "cursor-not-allowed" : ""}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-white transition-colors ${
+                        restored
+                          ? "border-ink-950 bg-ink-950 text-white"
+                          : active
+                            ? "border-ink-950 bg-white text-ink-950"
+                            : "border-ink-200 bg-white text-ink-400"
+                      }`}
+                    >
+                      {restored ? (
+                        <CheckCircleIcon className="h-4 w-4" />
+                      ) : (
+                        <ClockIcon className="h-4 w-4" />
+                      )}
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-ink-950">
+                        {point.label}
+                      </p>
+                      <p className="mt-0.5 text-xs text-ink-500">{point.time}</p>
+                    </div>
                   </div>
-                </div>
-                <span className="shrink-0 text-sm font-medium tabular-nums text-ink-400">
-                  {point.size}
-                </span>
-              </button>
-            );
-          })}
+                  <span className="shrink-0 text-sm font-medium tabular-nums text-ink-400">
+                    {point.size}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

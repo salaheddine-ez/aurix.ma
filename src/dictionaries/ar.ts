@@ -422,6 +422,7 @@ export const ar: Dictionary = {
       plansTitle: "اختر خطة النسخ الاحتياطي",
       plansIntro: "ثلاثة خيارات وضمان واحد — بياناتك قابلة للاستعادة دائمًا.",
       configure: "إعداد",
+      recommended: "موصى به",
     },
     plans: [
       {

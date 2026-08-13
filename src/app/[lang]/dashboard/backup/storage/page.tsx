@@ -53,7 +53,11 @@ export default async function StoragePage({ params }: StoragePageProps) {
       <div className="bg-white py-16 sm:py-20">
         <Container>
           <Reveal>
-            <div className="rounded-3xl border border-ink-200 bg-ink-50 p-6 sm:p-8">
+            <div className="relative overflow-hidden rounded-3xl border border-ink-200 bg-ink-50 p-6 sm:p-8">
+              <span
+                className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-ink-950 via-ink-600 to-ink-300"
+                aria-hidden="true"
+              />
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-widest text-ink-400">
@@ -75,7 +79,7 @@ export default async function StoragePage({ params }: StoragePageProps) {
                 aria-valuemax={100}
               >
                 <div
-                  className="h-full rounded-full bg-ink-950"
+                  className="h-full rounded-full bg-gradient-to-r from-ink-950 to-ink-500 transition-all duration-700"
                   style={{ width: `${Math.min(100, totalPercent)}%` }}
                 />
               </div>
