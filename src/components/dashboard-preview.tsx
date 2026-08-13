@@ -194,7 +194,7 @@ export function DashboardPreview({
                             animationDelay: `${index * 70}ms`,
                           }}
                         />
-                        <span className="text-[10px] text-ink-400">
+                        <span className="text-[11px] text-ink-400 lg:text-[10px]">
                           {dashboard.charts.activity.days[index]}
                         </span>
                       </div>
@@ -216,7 +216,7 @@ export function DashboardPreview({
                             animationDelay: `${index * 80}ms`,
                           }}
                         />
-                        <span className="text-[10px] text-ink-400">
+                        <span className="text-[11px] text-ink-400 lg:text-[10px]">
                           {dashboard.charts.storage.labels[index]}
                         </span>
                       </div>

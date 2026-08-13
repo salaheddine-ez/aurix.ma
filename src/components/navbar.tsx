@@ -111,7 +111,7 @@ export function Navbar({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label="Menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white lg:hidden"
         >
           {open ? (
             <CloseIcon className="h-5 w-5" />
@@ -133,7 +133,7 @@ export function Navbar({ dict, lang }: { dict: Dictionary; lang: Locale }) {
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-200 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-lg px-3 py-3 text-sm font-medium text-ink-200 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -143,7 +143,7 @@ export function Navbar({ dict, lang }: { dict: Dictionary; lang: Locale }) {
               <Link
                 href="#audit"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-200"
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-brand-200"
               >
                 {dict.nav.cta}
               </Link>

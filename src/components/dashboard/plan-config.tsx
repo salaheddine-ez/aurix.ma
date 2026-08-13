@@ -122,7 +122,7 @@ export function PlanConfig({
                 type="button"
                 onClick={() => selectPlan(item.id)}
                 aria-pressed={active}
-                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                className={`rounded-full px-4 py-2.5 text-sm font-semibold transition-colors lg:py-1.5 ${
                   active
                     ? "bg-ink-950 text-white"
                     : "text-ink-600 hover:text-ink-950"
@@ -185,7 +185,7 @@ export function PlanConfig({
                   type="button"
                   onClick={() => setEncrypted(value)}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors lg:py-1.5 ${
                     active
                       ? "bg-ink-950 text-white"
                       : "text-ink-600 hover:text-ink-950"
@@ -222,7 +222,7 @@ export function PlanConfig({
       <p className="mt-6 text-center text-sm">
         <Link
           href={`/${lang}/dashboard/backup`}
-          className="text-sm font-medium text-ink-400 transition-colors hover:text-ink-950"
+          className="inline-block px-4 py-3 text-sm font-medium text-ink-400 transition-colors hover:text-ink-950 lg:py-2"
         >
           {setup.backToPlans}
         </Link>

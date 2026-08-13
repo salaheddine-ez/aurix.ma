@@ -53,16 +53,25 @@ export function Footer({ dict, lang }: { dict: Dictionary; lang: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ink-300 transition-colors hover:border-brand-400/40 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ink-300 transition-colors hover:border-brand-400/40 hover:text-white lg:h-10 lg:w-10"
               >
                 <LinkedinIcon className="h-5 w-5" />
+              </a>
+              <a
+                href={buildWhatsAppLink("")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ink-300 transition-colors hover:border-brand-400/40 hover:text-white lg:h-10 lg:w-10"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
               </a>
               <a
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ink-300 transition-colors hover:border-brand-400/40 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ink-300 transition-colors hover:border-brand-400/40 hover:text-white lg:h-10 lg:w-10"
               >
                 <InstagramIcon className="h-5 w-5" />
               </a>

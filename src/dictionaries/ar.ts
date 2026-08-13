@@ -346,7 +346,7 @@ export const ar: Dictionary = {
     contactTitle: "اتصل بنا",
     contact: {
       email: "aurixdataprotection@gmail.com",
-      whatsapp: "+212 680573102",
+      whatsapp: "+212 713122657",
       location: "المغرب",
     },
     socialTitle: "تابعنا",
