@@ -36,16 +36,16 @@ export function AccountChip({
   return (
     <div className="flex items-center gap-3">
       {session ? (
-        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-3 py-2">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-white">
             <UserIcon className="h-3.5 w-3.5" />
           </span>
-          <span className="hidden items-baseline gap-2 sm:flex">
-            <span className="text-sm font-medium leading-none text-white">
+          <span className="hidden flex-col sm:flex">
+            <span className="text-sm font-semibold leading-tight text-white">
               {session.name}
             </span>
-            <span className="text-xs text-ink-400" dir="ltr">
-              {dict.portal.auth.loggedInAs}: {session.email}
+            <span className="text-xs leading-tight text-ink-400" dir="ltr">
+              {session.email}
             </span>
           </span>
         </div>
